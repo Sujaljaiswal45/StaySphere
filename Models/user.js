@@ -1,0 +1,19 @@
+const mongoose = require("mongoose");
+const { default: passportLocalMongoose } = require("passport-local-mongoose");
+const Schema = mongoose.Schema;
+const passportlocalMongoose = require("passport-local-mongoose")
+
+const userSchema = new Schema({
+    email: {
+        type: String,
+        required: true
+    }
+})
+
+
+userSchema.plugin(passportLocalMongoose)
+
+const User = new mongoose.model("User",userSchema)
+
+module.exports = User
+

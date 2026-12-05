@@ -1,0 +1,98 @@
+<% layout("/layouts/boilerplate") %>
+
+  
+    <!-- <h2>All listing</h2> -->
+    <!-- <form method="get" action="/listings/new">
+        <button>Create New listing</button>
+    </form> -->
+
+<div class="category-container row-cols-md-2 row-cols-sm-1">
+
+    <div class="category-item active" data-category="all">
+        <i class="fa-solid fa-house"></i>
+        <span>All</span>
+    </div>
+
+    <div class="category-item" data-category="mountains">
+        <i class="fa-solid fa-mountain"></i>
+        <span>Mountains</span>
+    </div>
+
+    <div class="category-item" data-category="beach">
+        <i class="fa-solid fa-umbrella-beach"></i>
+        <span>Beach</span>
+    </div>
+
+    <div class="category-item" data-category="camping">
+        <i class="fa-solid fa-campground"></i>
+        <span>Camping</span>
+    </div>
+
+    <div class="category-item" data-category="farms">
+        <i class="fa-solid fa-wheat-awn"></i>
+        <span>Farms</span>
+    </div>
+
+    <div class="category-item" data-category="trending">
+        <i class="fa-solid fa-fire"></i>
+        <span>Trending</span>
+    </div>
+
+    <div class="category-item" data-category="pools">
+        <i class="fa-solid fa-person-swimming"></i>
+        <span>Amazing Pools</span>
+    </div>
+
+    <div class="category-item" data-category="countryside">
+        <i class="fa-solid fa-tree"></i>
+        <span>Countryside</span>
+    </div>
+     <div class="form-field">
+  <div class="switch theme-secondary">
+    <input type="checkbox" value="" id="switchsecondary" role="switch" switch  unchecked>
+  </div>
+  <label for="switchsecondary">Display totall After taxes</label>
+</div>
+</div>
+
+
+
+    
+         <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1">
+      <%   for(let listing of allListing) { %>
+ <section class="card listing-card" style="max-width: 360px">
+  <img src="<%= listing.image.url %>" class="card-img-top listing-img" alt="listing_image"  style="height: 20rem;">
+  <div class="card-body">
+    <h4 class="card-title"><b><%= listing.title %></b></h4>
+    <p class="card-text">&#8377;<%=listing.price != null ?listing.price.toLocaleString('en-IN'):"null"%></p>
+     <h4 class="tax-info">&nbsp; &nbsp; +18% GST    </h4>
+    <a  class="btn-solid theme-primary listing-link" href="/listings/<%= listing._id%>">Book Now</a>
+   
+  </div>
+  </section>
+       <% } %> 
+</div>
+
+
+  <!-- <ul>
+      <%   for(let listing of allListing) { %>
+        <ul><a href="/listings/<%=listing._id%>"><%= listing.title %></a></ul>
+
+       <% } %> 
+    </ul> -->
+
+    <script>
+      let taxSwitch = document.getElementById("switchsecondary")
+      taxSwitch.addEventListener("click",()=>{
+        let taxInfo = document.getElementsByClassName("tax-info")
+        for(info of taxInfo){
+          if(info.style.display != "inline"){
+            info.style.display = "inline";
+          } else {
+            info.style.display = "none";
+            
+          }
+        }
+      })
+    </script>
+
