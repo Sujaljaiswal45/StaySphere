@@ -1,4 +1,7 @@
 {
+  "engine": {
+   "node": "v22.19.0"
+  },
   "name": "staysphere",
   "version": "1.0.0",
   "description": "",
