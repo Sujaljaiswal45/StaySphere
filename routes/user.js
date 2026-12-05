@@ -9,8 +9,6 @@ const { saveRedirectUrl } = require("../middleware.js");
 const userController = require("../Controller/User.js")
 
 
-
-
 router.get("/signup",(req,res)=>{
     res.render("./user/signup.ejs")
 })
