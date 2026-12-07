@@ -60,8 +60,8 @@
     
          <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1">
       <%   for(let listing of allListing) { %>
- <section class="card listing-card" style="max-width: 360px">
-  <img src="<%= listing.image.url %>" class="card-img-top listing-img" alt="listing_image"  style="height: 20rem;">
+ <section class="card listing-card">
+  <img src="<%= listing.image.url %>" class="card-img-top listing-img" alt="listing_image" >
   <div class="card-body">
     <h4 class="card-title"><b><%= listing.title %></b></h4>
     <p class="card-text">&#8377;<%=listing.price != null ?listing.price.toLocaleString('en-IN'):"null"%></p>

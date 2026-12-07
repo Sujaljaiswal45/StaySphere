@@ -74,6 +74,8 @@ footer {
 /* Listing Cards */
 
 .listing-card {
+    width: 100%;
+    max-width: 360px;
     border: none !important;
     border-radius: 15px !important;
     overflow: hidden;
@@ -212,28 +214,34 @@ footer {
 
 #map {
     height: 400px;
-    width: 80vh;
+    width: 100%;
+    max-width: 100%;
 }
 
+
+/* Category Filters */
 
 .category-container {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 35px;
+    gap: 28px;
 
     width: 100%;
+    padding: 15px 12px;
+    margin-bottom: 20px;
+
     overflow-x: auto;
     overflow-y: hidden;
-
     white-space: nowrap;
-    padding: 20px 10px;
-    margin-bottom: 20px;
 
     position: sticky;
     top: 70px;
     z-index: 100;
     background-color: white;
+
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
 }
 
 .category-container::-webkit-scrollbar {
@@ -241,18 +249,33 @@ footer {
 }
 
 .category-item {
-    flex-shrink: 0;
+    flex: 0 0 auto;
+    min-width: 65px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+    padding-bottom: 5px;
 }
 
-.category-item {
-    cursor: pointer;
-    transition: all 0.3s ease;
+.category-item i {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.category-item span {
+    font-size: 13px;
 }
 
 .category-item:hover {
     color: #222 !important;
     border-bottom: 2px solid #222;
-    transform: translateY(-3px);
+    transform: translateY(-2px);
 }
 
 .category-item.active {
@@ -260,22 +283,58 @@ footer {
     border-bottom: 2px solid #222;
 }
 
+/* Tax Switch */
+
+.form-field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.form-field label {
+    font-size: 13px;
+    white-space: nowrap;
+    margin-bottom: 0;
+}
+
 .tax-info {
     display: none;
 }
 
+/* Tablet */
 
-.navbar .form-control {
-    border: 1px solid #ddd;
-    box-shadow: none;
+@media (max-width: 768px) {
+    .category-container {
+        justify-content: flex-start;
+        gap: 22px;
+        padding: 14px 12px;
+    }
 }
 
-.navbar .form-control:focus {
-    border-color: #fe424d;
-    box-shadow: 0 0 5px rgba(254, 66, 77, 0.3);
-}
+/* Mobile */
 
-.navbar .btn-outline-danger:hover {
-    background-color: #fe424d;
-    color: white;
+@media (max-width: 480px) {
+    .category-container {
+        justify-content: flex-start;
+        gap: 18px;
+        padding: 12px 10px;
+        top: 65px;
+    }
+
+    .category-item {
+        min-width: 58px;
+    }
+
+    .category-item i {
+        font-size: 16px;
+    }
+
+    .category-item span {
+        font-size: 11px;
+    }
+
+    .form-field label {
+        font-size: 11px;
+    }
 }
