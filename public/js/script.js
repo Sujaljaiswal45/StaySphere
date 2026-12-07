@@ -27,3 +27,20 @@
     })
   }
 })()
+
+// Category Active Effect
+const categories = document.querySelectorAll(".category-item");
+
+categories.forEach((category) => {
+    category.addEventListener("click", () => {
+
+        // Remove active class from all categories
+        categories.forEach((item) => {
+            item.classList.remove("active");
+        });
+
+        // Add active class to clicked category
+        category.classList.add("active");
+
+    });
+});
