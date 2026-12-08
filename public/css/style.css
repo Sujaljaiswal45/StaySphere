@@ -35,6 +35,98 @@ body {
  color: #222222 !important;
 }
 
+/* Professional Navbar */
+
+.navbar {
+    min-height: 5rem;
+    height: auto;
+    background-color: #ffffff !important;
+    padding: 12px 20px;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #222222 !important;
+}
+
+.navbar-brand .fa-compass {
+    color: #fe424d;
+    font-size: 2rem;
+}
+
+.navbar-toggler {
+    border: 1px solid #dddddd !important;
+    color: #222222 !important;
+    padding: 8px 11px;
+}
+
+.navbar-toggler i {
+    font-size: 1.4rem;
+    color: #222222;
+}
+
+.navbar-search input {
+    width: 250px;
+}
+
+.host-link {
+    background-color: #fe424d;
+    color: white !important;
+    border-radius: 8px;
+    padding: 9px 15px !important;
+    margin-right: 10px;
+    text-align: center;
+}
+
+.host-link:hover {
+    background-color: #e0313c;
+}
+
+.logout-link,
+.login-link {
+    color: #222222 !important;
+    font-weight: 500;
+}
+
+.signup-link {
+    border: 1px solid #fe424d;
+    color: #fe424d !important;
+    border-radius: 8px;
+    padding: 8px 15px !important;
+    margin-right: 10px;
+    text-align: center;
+}
+
+/* Mobile Navbar */
+
+@media (max-width: 991px) {
+
+    .navbar-collapse {
+        padding: 15px 5px;
+        border-top: 1px solid #eeeeee;
+        margin-top: 12px;
+    }
+
+    .navbar-search input {
+        width: 100%;
+    }
+
+    .auth-links {
+        gap: 8px;
+        margin-top: 10px;
+    }
+
+    .host-link,
+    .signup-link {
+        margin-right: 0;
+        width: fit-content;
+    }
+}
+
 
 
 /* Footer */
