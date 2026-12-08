@@ -2,7 +2,10 @@
 <script>
     const mapToken = "<%= process.env.MAP_TOKEN %>"
 </script>
-<script>const coordinates = <%- JSON.stringify(listing.geometry.coordinates) %></script>
+<script>
+    const coordinates = <%- JSON.stringify(listing.geometry.coordinates) %>
+    const listingTitle = <%- JSON.stringify(listing.title) %>;
+</script>
 <body>
     <div class="container py-4">
     <div class="row justify-content-center">
@@ -174,11 +177,17 @@
     <% } %>
 </div>
 
+    <div class="container py-3">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+
+            <h4 class="mb-3">Where You'll Be</h4>
+
+            <div id="map"></div>
+
+        </div>
     </div>
-    <div  class="col-8 offset-2" >
-        Where You'll be
-    </div>
-    <div class="col-8 offset-2" id="map"></div>
+</div>
    
 </div>
  <script src="/js/map.js"></script>
