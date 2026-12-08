@@ -4,45 +4,77 @@
 </script>
 <script>const coordinates = <%- JSON.stringify(listing.geometry.coordinates) %></script>
 <body>
-    <div class="row">
-        <div class="col-8 offset-2">
-    <h3>listing are: </h3>
+    <div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
 
-    <div class="card col-6 offset-2 show-card">
-        <img src="<%=listing.image.url%>" class="card-img-top show-img" alt="listing_image">
-  <div class="card-body">
-    <h4 class="card-title">
-       <b> <%= listing.title %></b> <br>
-       <br>
-       <i> Created by: <%= listing.owner.username %></i>
-       <br>
-       <br>
-        <%= listing.description %> <br>
-        <br>
-    <p class="card-text">&#8377;<%=listing.price != null? listing.price.toLocaleString('en-IN'):"null"%></p>
-      <br>
-        <%= listing.location %> <br>
-        <%= listing.country %> <br>
+            <h3>Listing Details</h3>
 
-    </h4>
-    <p class="card-text"></p> 
-  </div>
-    </div>
-    <br>
-    <% if(currUser && currUser._id.equals(listing.owner._id)) {%>
+            <div class="card show-card">
 
-    <div class="col-8 offset-2">
-    <a href="/listings/<%=listing._id%>/edit" class="btn editBtn ">Edit</a>
-    <br><br>  
-    <form method="post" action="/listings/<%=listing._id%>?_method=DELETE">
-       <button class="editBtn">Delete</button>
-    </form>
-    <% } %>
-    </div>
-    </div>
+                <img
+                    src="<%= listing.image.url %>"
+                    class="card-img-top show-img"
+                    alt="listing_image"
+                >
+
+                <div class="card-body">
+
+                    <h4 class="card-title fw-bold">
+                        <%= listing.title %>
+                    </h4>
+
+                    <p class="text-muted">
+                        Created by: <%= listing.owner.username %>
+                    </p>
+
+                    <hr>
+
+                    <p class="card-text show-description">
+                        <%= listing.description %>
+                    </p>
+
+                    <h5 class="fw-bold">
+                        &#8377;<%= listing.price != null ? listing.price.toLocaleString('en-IN') : "null" %>
+                    </h5>
+
+                    <p class="mb-1">
+                        <%= listing.location %>
+                    </p>
+
+                    <p>
+                        <%= listing.country %>
+                    </p>
+
+                </div>
+            </div>
+
+            <% if(currUser && currUser._id.equals(listing.owner._id)) { %>
+
+                <div class="d-flex gap-2 mt-3">
+
+                    <a href="/listings/<%= listing._id %>/edit"
+                       class="btn editBtn">
+                        Edit
+                    </a>
+
+                    <form method="post"
+                          action="/listings/<%= listing._id %>?_method=DELETE">
+
+                        <button class="btn editBtn">
+                            Delete
+                        </button>
+
+                    </form>
+
+                </div>
+
+            <% } %>
+
+        </div>
     </div>
 </div>
-  <div class="col-8 offset-2 mb-3">
+    
     <div class="col-8 offset-2 mb-3">
       <hr>
       <% if(currUser){ %>
