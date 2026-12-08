@@ -1,63 +1,66 @@
 # 🏡 StaySphere – Discover Your Perfect Stay
 
-StaySphere is a full-stack accommodation listing web application inspired by Airbnb. It allows users to explore properties, create and manage listings, and share their experiences through reviews.
+A full-stack accommodation listing platform inspired by Airbnb, built using Node.js, Express.js, MongoDB, and EJS.
 
-The application provides an interactive map experience, user authentication, image uploads, and a responsive user interface.
+StaySphere allows users to explore accommodation listings, create and manage their own properties, upload images, share reviews, and discover property locations through interactive maps.
 
-## 🌐 Live Demo
+🌐 **Live Demo:** https://staysphere-sww2.onrender.com/listings
 
-**Live Website:** https://staysphere-sww2.onrender.com/listings
+💻 **GitHub Repository:** https://github.com/Sujaljaiswal45/StaySphere
 
 ## ✨ Features
 
-- User registration and login.
-- Browse and explore property listings.
-- Create new property listings.
-- Edit and delete your own listings.
-- Upload property images.
-- Add and delete reviews.
-- Interactive maps using Mapbox.
-- User authentication and authorization.
-- Session management.
-- Flash messages for success and error notifications.
-- Responsive user interface.
+- User registration and login
+- Secure authentication and authorization
+- Browse accommodation listings
+- Create, edit, and delete property listings
+- Upload property images using Cloudinary
+- Add and delete guest reviews
+- Star-based rating system
+- Interactive property maps using Mapbox
+- Flash messages for user feedback
+- Responsive interface for desktop and mobile
+- Tax-inclusive price display
 
-## 🛠️ Technologies Used
+## 🛠️ Tech Stack
 
-**Frontend**
-- HTML5
-- CSS3
-- JavaScript
-- EJS
-- Bootstrap
+| Category | Technologies |
+|---|---|
+| Frontend | HTML, CSS, JavaScript, EJS, Bootstrap |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| Authentication | Passport.js |
+| Image Storage | Cloudinary, Multer |
+| Maps | Mapbox |
+| Session Management | Express Session, Connect-Mongo |
+| Deployment | Render |
+| Version Control | Git, GitHub |
 
-**Backend**
-- Node.js
-- Express.js
 
-**Database**
-- MongoDB
-- Mongoose
-- MongoDB Atlas
+## 📸 Screenshots
 
-**Tools & Services**
-- Passport.js
-- Cloudinary
-- Multer
-- Mapbox
-- Express Session
-- Connect-Mongo
-- Git & GitHub
-- Render
+### 🏠 Homepage
+![Homepage](screenshots/homepage.png)
+
+### 🏡 Listing Details
+![Listing Details](screenshots/login-view.png)
+
+### 🔐 Login Page
+![Login](screenshots/mobile-view.png)
+
+### 📝 Signup Page
+![Signup](screenshots/signup.png)
+
+
 
 ## 📂 Project Structure
 
 ```text
 StaySphere/
 │
-├── controllers/
+├── Controller/
+├── Models/
 ├── init/
-├── models/
 ├── public/
 ├── routes/
 ├── utils/
@@ -66,48 +69,52 @@ StaySphere/
 ├── app.js
 ├── middleware.js
 ├── cloudConfig.js
-├── schema.js
+├── Schema.js
 ├── package.json
 ├── package-lock.json
 └── README.md
 ```
 
-## ⚙️ Installation & Setup
+## ⚙️ Installation and Setup
 
-### 1. Clone the Repository
+### 1. Clone the repository
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/Sujaljaiswal45/StaySphere.git
 ```
 
-### 2. Navigate to the Project
+### 2. Navigate to the project directory
 
 ```bash
 cd StaySphere
 ```
 
-### 3. Install Dependencies
+### 3. Install dependencies
 
 ```bash
 npm install
 ```
 
-### 4. Configure Environment Variables
+### 4. Configure environment variables
 
-Create a `.env` file in the root directory and add your own credentials:
+Create a `.env` file in the root directory.
+
+Add your own credentials:
 
 ```env
 ATLASDB_URL=your_mongodb_connection_string
 SECRET=your_session_secret
+
 CLOUD_NAME=your_cloudinary_name
 CLOUD_API_KEY=your_cloudinary_api_key
 CLOUD_API_SECRET=your_cloudinary_api_secret
+
 MAP_TOKEN=your_mapbox_access_token
 ```
 
 **Important:** Never upload your actual `.env` file or secret credentials to GitHub.
 
-### 5. Run the Application
+### 5. Start the application
 
 ```bash
 node app.js
@@ -116,33 +123,38 @@ node app.js
 Open your browser:
 
 ```text
-http://localhost:8080
+http://localhost:8080/listings
 ```
 
 ## 🚀 Deployment
 
-StaySphere is deployed on Render and uses MongoDB Atlas for cloud database management.
+StaySphere is deployed on Render.
 
-Environment variables are configured securely through the Render dashboard.
+- Application Hosting: Render
+- Database: MongoDB Atlas
+- Image Storage: Cloudinary
+- Maps Integration: Mapbox
 
 ## 📚 Key Learning Outcomes
 
-- Developed a full-stack web application using Node.js and Express.js.
-- Implemented CRUD operations using MongoDB and Mongoose.
-- Integrated authentication and authorization using Passport.js.
-- Implemented image uploads using Multer and Cloudinary.
-- Integrated Mapbox for displaying property locations.
-- Managed user sessions using MongoDB.
-- Deployed a full-stack application using Render.
-- Learned practical debugging and production deployment.
+Through this project, I gained practical experience in:
+
+- Building a full-stack web application using Node.js and Express.js.
+- Implementing CRUD operations with MongoDB and Mongoose.
+- Authentication and authorization using Passport.js.
+- Integrating third-party services such as Cloudinary and Mapbox.
+- Managing user sessions and flash messages.
+- Building responsive interfaces using Bootstrap and CSS.
+- Debugging application issues and deploying a full-stack project.
 
 ## 🔮 Future Improvements
 
-- Property booking and reservation system.
-- Payment gateway integration.
-- Wishlist functionality.
-- Advanced search and filtering.
-- User profile management.
+- Functional destination search
+- Advanced property filtering
+- Booking and reservation system
+- Payment gateway integration
+- Wishlist functionality
+- User profile management
 
 ## 👨‍💻 Developer
 
@@ -150,9 +162,9 @@ Environment variables are configured securely through the Render dashboard.
 
 B.Tech Computer Science Engineering Student
 
-- GitHub: [Sujaljaiswal45](https://github.com/Sujaljaiswal45)
-- LinkedIn: [Sujal Jaiswal](https://www.linkedin.com/in/sujal-jaiswal-621ab7437/)
+- GitHub: https://github.com/Sujaljaiswal45
+- LinkedIn: https://linkedin.com/in/sujal-jaiswal-621ab7437
 
+---
 
-
-⭐ If you find this project interesting, don't forget to give it a star!
+⭐ If you find this project interesting, consider giving the repository a star!
